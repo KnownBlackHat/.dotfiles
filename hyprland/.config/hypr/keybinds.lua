@@ -36,16 +36,23 @@ hl.on("hyprland.start", function()
 end)
 
 hl.on("monitor.focused", function(monitor)
+	-- Pprint(
+	-- 	"monitor focused: " .. monitor.name .. "current is nil "
+	-- 	-- or current_monitor .. monitor.name ~= current_monitor.name
+	-- )
 	if not current_monitor then
+		-- Pprint("No current monitor: " .. hl.get_active_monitor().name)
+		current_monitor = monitor.name
 		return
 	end
-	if monitor.name ~= current_monitor.name then
+	if monitor.name ~= current_monitor then
 		previous_monitor = current_monitor
 		current_monitor = monitor.name
 	end
 end)
 
 hl.bind("ALT + SHIFT + TAB", function()
+	-- Pprint(previous_monitor)
 	if previous_monitor then
 		hl.dispatch(hl.dsp.focus({ monitor = previous_monitor }))
 	end
