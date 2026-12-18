@@ -48,7 +48,7 @@ hl.on("monitor.focused", function(monitor)
 	end
 end)
 
-hl.bind("ALT + SHIFT + TAB", function()
+hl.bind("ALT + TAB", function()
 	-- Pprint(previous_monitor)
 	if previous_monitor then
 		hl.dispatch(hl.dsp.focus({ monitor = previous_monitor }))
@@ -56,7 +56,7 @@ hl.bind("ALT + SHIFT + TAB", function()
 end)
 
 -- Cycle through all workspace in active monitor
-hl.bind("ALT + TAB", function()
+hl.bind("SUPER + SHIFT + TAB", function()
 	local monitor = hl.get_active_monitor()
 	local current = hl.get_active_workspace()
 
@@ -88,6 +88,11 @@ hl.bind("ALT + TAB", function()
 	local next_id = ids[index % #ids + 1]
 	hl.dispatch(hl.dsp.focus({ workspace = tostring(next_id) }))
 end)
+
+hl.bind("SUPER + bracketright", hl.dsp.focus({ workspace = "e+1" }))
+hl.bind("SUPER + bracketleft", hl.dsp.focus({ workspace = "e-1" }))
+hl.bind("SUPER + SHIFT + bracketright", hl.dsp.window.move({ workspace = "+1" }))
+hl.bind("SUPER + SHIFT + bracketleft", hl.dsp.window.move({ workspace = "-1" }))
 
 hl.bind("SUPER + SHIFT + R", hl.dsp.exec_cmd("pkill mpvpaper;~/.config/hypr/scripts/wallpaper.sh"))
 hl.bind("SUPER + Print", hl.dsp.exec_cmd('grim -g "$(slurp)" -t png - | wl-copy -t image/png'))
