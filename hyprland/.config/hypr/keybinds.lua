@@ -94,6 +94,11 @@ hl.bind("SUPER + bracketleft", hl.dsp.focus({ workspace = "e-1" }))
 hl.bind("SUPER + SHIFT + bracketright", hl.dsp.window.move({ workspace = "+1" }))
 hl.bind("SUPER + SHIFT + bracketleft", hl.dsp.window.move({ workspace = "-1" }))
 
+hl.bind("ALT + bracketright", hl.dsp.focus({ monitor = "-1" }))
+hl.bind("ALT + bracketleft", hl.dsp.focus({ monitor = "+1" }))
+hl.bind("ALT + SHIFT + bracketright", hl.dsp.window.move({ monitor = "-1" }))
+hl.bind("ALT + SHIFT + bracketleft", hl.dsp.window.move({ monitor = "+1" }))
+
 hl.bind("SUPER + SHIFT + R", hl.dsp.exec_cmd("pkill mpvpaper;~/.config/hypr/scripts/wallpaper.sh"))
 hl.bind("SUPER + Print", hl.dsp.exec_cmd('grim -g "$(slurp)" -t png - | wl-copy -t image/png'))
 hl.bind(
