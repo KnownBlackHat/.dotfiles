@@ -6,13 +6,12 @@
   "modules-left": [
   "hyprland/workspaces",
   "custom/uptime",
-  "cpu",
   ],
 
-  "modules-center": ["clock"],
+  "modules-center": ["group/center"],
 
   "modules-right": [
-    "bluetooth",
+    "cpu",
     "network",
     "pulseaudio",
     "battery",
@@ -27,6 +26,17 @@
      "sort-by-number": true,
   },
 
+  "group/center": {
+    "orientation": "horizontal",
+    "modules": ["cava#left", "custom/nowclock", "cava#right"]
+  },
+
+  "custom/nowclock": {
+    "exec": "$HOME/.config/waybar/scripts/nowclock.py",
+    "return-type": "json",
+    "format": "{}",
+    "on-click": "playerctl play-pause"
+  },
   "bluetooth": {
     "format": "󰂲",
     "format-on": "{icon}",
@@ -72,6 +82,39 @@
     "tooltip-format": "Memory"
   },
 
+  "cava#left": {
+    "cava_config": "/home/knownblackhat/.config/waybar/cava.conf",
+    "framerate": 30,
+    "bars": 14,
+    "method": "pulse",
+    "source": "auto",
+    "bar_delimiter": 0,
+    "reverse": true,
+    "noise_reduction": 0.77,
+    "monstercat": true,
+    "lower_cutoff_freq": 50,
+    "higher_cutoff_freq": 10000,
+    "hide_on_silence": true,
+    "sleep_timer": 1,
+    "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"]
+  },
+
+  "cava#right": {
+    "cava_config": "/home/knownblackhat/.config/waybar/cava.conf",
+    "framerate": 30,
+    "bars": 8,
+    "method": "pulse",
+    "source": "auto",
+    "bar_delimiter": 0,
+    "noise_reduction": 0.77,
+    "monstercat": true,
+    "lower_cutoff_freq": 50,
+    "higher_cutoff_freq": 10000,
+    "hide_on_silence": true,
+    "sleep_timer": 1,
+    "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"]
+  },
+
   "custom/uptime": {
     "format": "{}",
     "format-icon": [""],
@@ -82,10 +125,15 @@
 
 
   "pulseaudio": {
-    "format": "{icon}  {volume}%",
+    "format": "{icon}",
+    "states": { "normal": 99, "max": 255 },
+    "format-max": "{icon} <span color='#e78284' size='small' weight='bold'>MAX</span>",
+    "format-bluetooth": "{icon}",
+    "format-bluetooth-max": "{icon} <span color='#e78284' size='small' weight='bold'>MAX</span>",
+    "tooltip-format": "{volume}%",
     "format-muted": "",
     "format-icons": {
-      "default": ["", "", " "]
+      "default": ["", "", ""]
     },
     "on-click": "pavucontrol"
   },
