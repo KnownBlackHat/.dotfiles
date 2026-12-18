@@ -1,6 +1,7 @@
 hl.on("hyprland.start", function()
 	hl.exec_cmd("alacritty")
 	hl.exec_cmd("waybar")
+	hl.exec_cmd("~/.config/waybar/scripts/focus-watch.py")
 	hl.exec_cmd("~/.config/hypr/scripts/wallpaper.sh")
 	hl.exec_cmd("zen-browser")
 	hl.exec_cmd("~/.config/hypr/scripts/browser-window.sh")

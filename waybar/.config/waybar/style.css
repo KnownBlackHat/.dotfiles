@@ -1,3 +1,6 @@
+/* Red tint for unfocused monitors, written by scripts/focus-watch.py */
+@import "focus.css";
+
 /* --- Global Styles --- */
 * {
   font-family: 'JetBrainsMono Nerd Font Propo', 'Symbols Nerd Font', sans-serif;
@@ -89,15 +92,15 @@
   margin: 5px 0px;
   padding: 0 0.3rem;
   border-radius: 6px;
-  border: 1px solid rgba(153, 209, 219, 0.45);
+  border: 1px solid rgba(153, 209, 219, 0.45); /* thin border, no glow */
   background-color: rgba(0, 0, 0, 0.55); /* translucent black, like the other pills */
-  box-shadow: 0 0 8px rgba(153, 209, 219, 0.35); /* glow */
-  transition: box-shadow 0.2s ease-in-out;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.2s ease-in-out;
 }
 
 /* Hover: stronger glow */
 #center:hover {
-  box-shadow: 0 0 12px rgba(202, 158, 230, 0.55);
+  background-color: rgba(255, 255, 255, 0.12);
 }
 
 #custom-nowclock {
