@@ -18,7 +18,7 @@ from html import escape
 from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo("Asia/Kolkata")
-TITLE_LEN = 35
+TITLE_LEN = int(sys.argv[1]) if len(sys.argv) > 1 else 35  # max title characters
 TITLE_COLOR = "#babbf1"
 HOLD = 1.0  # keep in step with cava "sleep_timer"
 
