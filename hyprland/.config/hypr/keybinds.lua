@@ -97,10 +97,37 @@ hl.bind("SUPER + bracketleft", hl.dsp.focus({ workspace = "e-1" }))
 hl.bind("SUPER + SHIFT + bracketright", hl.dsp.window.move({ workspace = "+1" }))
 hl.bind("SUPER + SHIFT + bracketleft", hl.dsp.window.move({ workspace = "-1" }))
 
-hl.bind("ALT + bracketright", hl.dsp.focus({ monitor = "-1" }))
-hl.bind("ALT + bracketleft", hl.dsp.focus({ monitor = "+1" }))
-hl.bind("ALT + SHIFT + bracketright", hl.dsp.window.move({ monitor = "-1" }))
-hl.bind("ALT + SHIFT + bracketleft", hl.dsp.window.move({ monitor = "+1" }))
+-- Monitor ids follow connection order, so "+1"/"-1" flip after a replug.
+-- Cycle by on-screen position instead: left to right, then top to bottom.
+local function monitor_by_offset(step)
+	local monitors = hl.get_monitors()
+	table.sort(monitors, function(a, b)
+		if a.x ~= b.x then
+			return a.x < b.x
+		end
+		return a.y < b.y
+	end)
+
+	local active = hl.get_active_monitor()
+	for i, m in ipairs(monitors) do
+		if m.name == active.name then
+			return monitors[(i - 1 + step) % #monitors + 1].name
+		end
+	end
+end
+
+hl.bind("ALT + bracketright", function()
+	hl.dispatch(hl.dsp.focus({ monitor = monitor_by_offset(1) }))
+end)
+hl.bind("ALT + bracketleft", function()
+	hl.dispatch(hl.dsp.focus({ monitor = monitor_by_offset(-1) }))
+end)
+hl.bind("ALT + SHIFT + bracketright", function()
+	hl.dispatch(hl.dsp.window.move({ monitor = monitor_by_offset(1) }))
+end)
+hl.bind("ALT + SHIFT + bracketleft", function()
+	hl.dispatch(hl.dsp.window.move({ monitor = monitor_by_offset(-1) }))
+end)
 
 hl.bind("SUPER + SHIFT + R", hl.dsp.exec_cmd("pkill mpvpaper;~/.config/hypr/scripts/wallpaper.sh"))
 hl.bind("SUPER + Print", hl.dsp.exec_cmd('grim -g "$(slurp)" -t png - | wl-copy -t image/png'))
