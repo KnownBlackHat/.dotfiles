@@ -1,0 +1,155 @@
+// Settings and modules shared by every bar; the layouts are in ./config
+{
+  "layer": "top",
+  "position": "top",
+  "reload_style_on_change": true,
+  "margin-top": 1,
+  "margin-bottom": -4,
+  "spacing" : 0,
+  "hyprland/workspaces": {
+    "format": "{name}: {icon}",
+    "format-icons": {
+      "active": "",
+      "default": ""
+    },
+     "sort-by-number": true,
+  },
+
+  "group/center": {
+    "orientation": "horizontal",
+    "modules": ["cava#left", "custom/nowclock", "cava#right"]
+  },
+
+  "custom/nowclock": {
+    "exec": "$HOME/.config/waybar/scripts/nowclock.py",
+    "return-type": "json",
+    "format": "{}",
+    "on-click": "playerctl play-pause"
+  },
+  "bluetooth": {
+    "format": "󰂲",
+    "format-on": "{icon}",
+    "format-off": "{icon}",
+    "format-connected":"{icon}",
+    "format-icons":{
+        "on":"󰂯",
+        "off": "󰂲",
+        "connected": "󰂱",
+        },
+    "on-click": "blueman-manager",
+    "tooltip-format-connected":"{device_enumerate}"
+  },
+
+
+  "clock": {
+    "timezone": "Asia/Kolkata",
+    "tooltip": false,
+    "format": "{:%H:%M:%S  -  %A, %d}",
+    "interval": 1
+  },
+
+  "network": {
+    "format-wifi": "󰤢",
+    "format-ethernet": "󰈀 ",
+    "format-disconnected": "󰤠 ",
+    "interval": 5,
+    "tooltip-format": "{essid} ({signalStrength}%)",
+    "on-click": "nm-connection-editor"
+
+ },
+
+  "cpu": {
+    "interval": 1,
+    "format": "  {icon0}{icon1}{icon2}{icon3} {usage:>2}%",
+    "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"],
+    "on-click": "alacritty -e htop"
+  },
+
+  "memory": {
+    "interval": 30,
+    "format": "  {used:0.1f}G/{total:0.1f}G",
+    "tooltip-format": "Memory"
+  },
+
+  "cava#left": {
+    "cava_config": "/home/knownblackhat/.config/waybar/cava.conf",
+    "framerate": 30,
+    "bars": 14,
+    "method": "pulse",
+    "source": "auto",
+    "bar_delimiter": 0,
+    "reverse": true,
+    "noise_reduction": 0.77,
+    "monstercat": true,
+    "lower_cutoff_freq": 50,
+    "higher_cutoff_freq": 10000,
+    "hide_on_silence": true,
+    "sleep_timer": 1,
+    "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"]
+  },
+
+  "cava#right": {
+    "cava_config": "/home/knownblackhat/.config/waybar/cava.conf",
+    "framerate": 30,
+    "bars": 8,
+    "method": "pulse",
+    "source": "auto",
+    "bar_delimiter": 0,
+    "noise_reduction": 0.77,
+    "monstercat": true,
+    "lower_cutoff_freq": 50,
+    "higher_cutoff_freq": 10000,
+    "hide_on_silence": true,
+    "sleep_timer": 1,
+    "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"]
+  },
+
+  "custom/uptime": {
+    "format": "{}",
+    "format-icon": [""],
+    "tooltip": false,
+    "interval": 1600,
+    "exec": "$HOME/.config/waybar/scripts/uptime.sh"
+  },
+
+
+  "pulseaudio": {
+    "format": "{icon}",
+    "states": { "normal": 99, "max": 255 },
+    "format-max": "{icon} <span color='#e78284' size='small' weight='bold'>MAX</span>",
+    "format-bluetooth": "{icon}",
+    "format-bluetooth-max": "{icon} <span color='#e78284' size='small' weight='bold'>MAX</span>",
+    "tooltip-format": "{volume}%",
+    "format-muted": "",
+    "format-icons": {
+      "default": ["", "", ""]
+    },
+    "on-click": "pavucontrol"
+  },
+
+  "battery": {
+        "interval":2,
+        "states": {
+            // "good": 95,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon}  {capacity}%",
+        "format-full": "{icon}  {capacity}%",
+        "format-charging": " {capacity}%",
+        "format-plugged": " {capacity}%",
+        "format-alt": "{icon} {time}",
+        // "format-good": "", // An empty format will hide the module
+        // "format-full": "",
+        "format-icons": ["", "", "", "", ""]
+  },
+
+  "custom/lock": {
+  "tooltip": false,
+  "on-click": "sh -c '(sleep 0s; hyprlock)' & disown",
+  "format" : ""
+  },
+
+
+}
+
