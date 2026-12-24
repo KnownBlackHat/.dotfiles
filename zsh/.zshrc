@@ -307,3 +307,15 @@ export LANG=en_US.UTF-8
 export LC_ALL=en_US.UTF-8
 eval "$(zoxide init --cmd cd zsh)"
 export PATH="$HOME/.local/bin:$PATH"
+
+
+wtinit() {
+      git clone --bare "$1" .git || return
+      git config remote.origin.fetch "+refs/heads/*:refs/remotes/origin/*"
+      git fetch origin
+      git remote set-head origin --auto              # creates origin/HEAD → origin/<default>
+
+      local def=$(git symbolic-ref --short HEAD)     # the default branch name
+      git worktree add clean "$def"
+      git -C clean branch --set-upstream-to="origin/$def"
+}
