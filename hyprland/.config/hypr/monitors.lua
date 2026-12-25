@@ -4,7 +4,6 @@ hl.monitor({
 	position = "640x1080",
 	scale = "auto",
 	vrr = 1,
-	bitdepth = 10,
 })
 hl.monitor({
 	output = "DP-1",
