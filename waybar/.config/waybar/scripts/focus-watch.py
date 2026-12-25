@@ -20,7 +20,7 @@ LOCK_PATH = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "waybar-focu
 
 RED = "231, 130, 132"
 
-# Standalone pills get a red outline; the joined right-hand group only gets a tint
+# Standalone pills get a red edge; the joined right-hand group only gets the red glass tint
 PILLS = ["#workspaces", "#custom-uptime", "#cpu"]
 GROUP = ["#network", "#pulseaudio", "#battery"]
 
@@ -29,15 +29,18 @@ def rules(output):
     w = f"window#waybar.{output}"
     pills = ",\n".join(f"{w} {p}" for p in PILLS)
     group = ",\n".join(f"{w} {p}" for p in GROUP)
+    glass = (f"background-color: rgba(48, 14, 20, 0.75);\n"
+             f"  background-image: linear-gradient(to bottom, rgba({RED}, 0.18), rgba({RED}, 0.04));")
     return f"""{pills} {{
-  background-color: rgba({RED}, 0.14);
-  box-shadow: inset 0 0 0 1px rgba({RED}, 0.4);
+  {glass}
+  border-color: rgba({RED}, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 6px rgba(0, 0, 0, 0.35);
 }}
 {group} {{
-  background-color: rgba({RED}, 0.14);
+  {glass}
 }}
 {w} #center {{
-  background-color: rgba({RED}, 0.14);
+  {glass}
   border-color: rgba({RED}, 0.5);
 }}
 """

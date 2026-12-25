@@ -269,6 +269,47 @@ window#waybar.HDMI-A-1 #bluetooth {
   letter-spacing: 1px;
 }
 
+/* --- Glass theme (overrides the flat backgrounds above) --- */
+#workspaces,
+#custom-uptime,
+#cpu,
+#center,
+#network,
+#pulseaudio,
+#battery {
+  background-color: rgba(16, 18, 26, 0.72);
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.01));
+}
+
+/* Standalone pills: thin light edge, top highlight, soft shadow */
+#workspaces,
+#custom-uptime,
+#cpu {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* Centre box keeps its cyan border, gets the same highlight and shadow */
+#center {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* Joined right-hand group: highlight only, so it still reads as one bar */
+#network,
+#pulseaudio,
+#battery {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+#custom-uptime:hover,
+#cpu:hover,
+#center:hover,
+#network:hover,
+#pulseaudio:hover,
+#battery:hover {
+  background-color: rgba(44, 48, 64, 0.8);
+}
+
 /* --- Tooltip Styles --- */
 tooltip {
   background-color: #000000;
