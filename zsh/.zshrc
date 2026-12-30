@@ -321,3 +321,6 @@ wtinit() {
       git -C clean branch --set-upstream-to="origin/$def"
 }
 alias cat=bat
+echo 'source <(fzf --zsh)' >> ~/.zshrc
+
+source <(fzf --zsh)
